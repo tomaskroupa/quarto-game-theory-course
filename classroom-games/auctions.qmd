@@ -1,0 +1,167 @@
+# Auctions {#sec-second-price-classroom .unnumbered}
+
+## Design and data {#sec-spa-classroom-design}
+
+13 students received a private value and submitted 2 sealed bids: bid $b_i^F$ for a first-price auction and bid $b_i^S$ for a second-price auction. Each student
+used *the same private value $v_i$ in both formats*. Values were generated independently
+and uniformly from the integers $1,\ldots,100$. Students knew their own
+value, but not their rival's value, so this is a game of incomplete information. There is no reserve price or entry fee. A tie would be resolved uniformly between the two bidders, but neither
+format has an observed tie. *The students were not informed about the equilibrium strategies in the two auctions before the experiment.*
+
+
+
+| Student |  $v_i$ | $b_i^F$ | $b_i^S$ | $b_i^S-b_i^F$ |
+| :--: | :--: | --: | --: | --: |
+| 01 | 80 | 50 | 30 | -20 |
+| 02 | 28 | 27.9 | 26.9 | -1 |
+| 03 | 67 | 66 | 67 | +1 |
+| 04 | 81 | 80 | 80 | 0 |
+| 05 | 90 | 89 | 90 | +1 |
+| 06 | 86 | 83 | 75 | -8 |
+| 07 | 56 | 50 | 50 | 0 |
+| 08 | 93 | 70 | 62 | -8 |
+| 09 | 77 | 99 | 5 | -94 |
+| 10 | 98 | 95 | 102 | +7 |
+| 11 | 45 | 45 | 51 | +6 |
+| 12 | 79 | 79 | 200 | +121 |
+| 13 | 98 | 81 | 62 | -19 |
+
+: Values and bids from the students.  {#tbl-spa-classroom-data}
+
+
+
+## Descriptive statistics {#sec-spa-classroom-bids}
+
+The central comparison is within each student, because their private value
+is unchanged. *Five students bid more in the second-price auction, six bid
+less, and two submitted the same bid.* Thus the class did not show a uniform
+shift toward higher second-price bids. This is further documented by the means of bids.
+
+
+| Quantity | First-price | Second-price |
+| :-- | --: | --: |
+| Bid below value | 10 | 8 |
+| Bid equal to value | 2 | 2 |
+| Bid above value | 1 | 3 |
+| Mean bid | 70.38 | 69.30 |
+| Median bid | 79 | 62 |
+
+: Descriptive statistics for all 13 students. {#tbl-auction-classroom-bidding-summary}
+
+
+## Interpreting bids relative to the auction rules {#sec-spa-classroom-benchmark}
+
+Bidding below one's value leaves a positive profit if one wins. However,
+reducing the bid also makes winning less likely. The bidder must balance the
+profit conditional on winning against the probability of winning.
+
+### First-price bidding
+
+*Ten students bid below their values*, but the amount of bid shading was
+often small. The median difference $v_i-b_i^F$ is just
+$1$. For comparison, in the standard *continuous* model with two risk-neutral bidders and independent values uniform on $[0,100]$, the symmetric equilibrium is
+$$
+b^F(v)=\frac{v}{2}.
+$$
+To see the tradeoff, suppose the rival follows this rule. For $0\leq b\leq50$,
+the probability of beating the rival is $b/50$, and expected profit is
+$$
+(v-b)\frac{b}{50}.
+$$
+Its maximum is attained at $b=v/2$. Bidding above $50$ ensures a win but
+reduces the payoff below what can be obtained at the maximizing bid.
+
+*All 13 first-price bids exceed $v_i/2$.* The students' bids were therefore
+higher than this benchmark. This is a comparison with the continuous
+model, not a claim that $v/2$ is an exact equilibrium for the classroom's integer-valued distribution. With discrete values, ties have positive probability, and an equilibrium analysis must account for them.
+
+### Second-price bidding
+
+In the second-price auction, bidding one's value is *weakly dominant*.
+Fix the rival bid $c$. If $c<v_i$, winning is profitable and bidding $v_i$
+wins. If $c>v_i$, winning would create a loss and bidding $v_i$ loses. If
+$c=v_i$, the payoff is zero. No other bid can improve the payoff against any
+fixed $c$. This argument works under incomplete information and even for the discrete values
+used in class. The bidding functions $b_i^S(v_i)=v_i$ form a Bayes–Nash
+equilibrium. A student need not predict the rival's value or bid to use the
+truthful strategy.
+
+*Only two students bid their values in this format.* Eight students
+underbid and three overbid. 
+
+
+
+## Outcomes in the two formats {#sec-spa-classroom-outcomes}
+We evaluate winners in both auction formats using the same six pairs corresponding to the six auctions with two participants each. The thirteenth student contributes to the comparison of bids above, but has no assigned auction outcome or payoff.
+
+The following outcomes use the bids submitted for each format. **F** denotes
+first price and **S** second price. The profit columns give the winner's
+profit; every loser earns zero. 
+
+| Pair | F winner | F payment | F profit | S winner | S payment | S profit |
+| :-- | --: | --: | --: | --: | --: | --: |
+| 01–02 | 01 | 50 | 30 | 01 | 26.9 | 53.1 |
+| 03–04 | 04 | 80 | 1 | 04 | 67 | 14 |
+| 05–06 | 05 | 89 | 1 | 05 | 75 | 15 |
+| 07–08 | 08 | 70 | 23 | 08 | 50 | 43 |
+| 09–10 | 09 | 99 | -22 | 10 | 5 | 93 |
+| 11–12 | 12 | 79 | 0 | 12 | 51 | 28 |
+
+: Winners, payments, and profits. {#tbl-spa-classroom-outcomes}
+
+Note that five pairs have the same winner in both auctions. 
+
+| Quantity| First-price | Second-price |
+| :-- | --: | --: |
+| Efficient allocations | 5 / 6 | 6 / 6 |
+| Total allocated value | 500 | 521 |
+| Totals seller revenue | 467 | 274.9 |
+| Total bidder profit | 33 | 246.1 |
+| Winners with a negative profit | 1 | 0 |
+
+: Aggregate outcomes. {#tbl-spa-classroom-summary}
+
+Efficient allocations correspond to the results when the winner of the auction has the highest valuation. The first-price allocations attain $500$ of the maximum possible total value
+of $521$, and the second-price allocations attain precisely  $521$. 
+
+![Seller revenue and total bidder profit in each pair.](figures/second-price-auction/outcomes-by-pair.png){#fig-spa-classroom-revenue fig-alt="First-price revenues by pair are 50, 80, 89, 70, 99, and 79; second-price revenues are 26.9, 67, 75, 50, 5, and 51. First-price bidder profits are 30, 1, 1, 23, minus 22, and 0; second-price profits are 53.1, 14, 15, 43, 93, and 28." width=100%}
+
+First-price revenue is higher in every observed pair and totals **$467$**,
+compared with **$274.9$** at second price. Total bidder profit is **$33$** at
+first price and **$246.1$** at second price. 
+
+
+## Realized payoffs and incentives {#sec-spa-classroom-regret}
+
+The students chose under uncertainty. After the auction,
+we can hold the observed rival bid fixed to examine particular deviations to creaate a hindsight comparison.
+
+In the first-price auction, student 09 could have avoided the loss by bidding
+at most their value, $77$, and losing against $95$. Student 01 could have
+reduced their bid from $50$ to $28$, still beaten $27.9$, and increased their
+profit from $30$ to $52$. Unlike second-price truth telling,
+there is no single first-price bid justified by these comparisons *against
+all possible rival bids.*
+
+For the second-price auction, let $u_i^S$ denote the payoff under its payment
+rule. Compare each submitted bid with a unilateral change to the student's
+value, keeping the rival's submitted bid fixed:
+
+$$
+r_i^S=u_i^S(v_i,b_j^S\mid v_i)-u_i^S(b_i^S,b_j^S\mid v_i).
+$$
+
+Weak dominance gives $r_i^S\geq0$. In the six observed pairs, *$r_i^S=0$ for
+all 12 students*: each winner would still win at the same price, and each
+loser would still lose. The nontruthful bids therefore caused no realized
+loss to their submitters relative to truth telling against these particular
+opponents. This does not make the bids safe against other rival bids. For
+example, student 12's bid of $200$ would incur a loss of $11$ against a rival
+bid of $90$, whereas bidding their value, $79$, would lose and earn zero.
+
+Note that changing both second-price bids in every pair to the private values would
+leave all winners unchanged but raise total seller revenue from $274.9$ to
+$359$. 
+
+
+

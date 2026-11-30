@@ -15,6 +15,7 @@ book:
     - lectures/07-extensive-form-games.qmd
     - lectures/08-solving-extensive-form-games.qmd
     - lectures/09-auctions-1.qmd
+    - lectures/10-auctions-2.qmd
 
 format:
   typst:

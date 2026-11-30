@@ -1,0 +1,165 @@
+---
+title: "Auctions 2"
+---
+
+In the previous lecture, we proved that bidding one’s private value is a weakly dominant strategy in a second-price sealed-bid auction. In a first-price auction, the winner pays their own bid. Raising a bid can turn a loss into a win, but it also means paying more whenever the original bid would have won. *Given this trade-off, how far below their value should a bidder bid in equilibrium?*
+
+The seller faces a related question. In a first-price auction, the winner pays a shaded bid, that is, a bid deliberately set below the bidder’s private value. In a second-price auction with truthful bidding, the winner pays the highest rival value. *Which payment rule gives the seller more revenue on average?*
+
+## Equilibrium bidding in the first-price auction {#sec-auctions-first-price-equilibrium}
+
+
+
+We continue with the symmetric auction model from @sec-sym-auctions. There are $n\ge 2$
+risk-neutral bidders with independent private values $V_1,\ldots,V_n$ drawn from the same distribution function $F$ on $[0,\bar v]$. Assume that $F$ has a
+continuous density $f$ that is positive on $(0,\bar v)$. The highest bidder wins
+the object, ties are broken uniformly, and losers pay zero. Initially there is
+no reserve price or entry fee.
+
+As in @sec-auctions-winning, let $Y=\max_{j\ne i}V_j$ be the highest rival
+value. Its distribution function is $G(y)=F(y)^{n-1}$ and its density is
+$g=G'$. If the bidders use the same strictly increasing bidding strategy $s$, a bidder
+with private value $v_i$ who bids $s(z)$ wins whenever $Y<z$. 
+
+::: {.callout-important appearance="minimal" icon="false" title="Proposition (First-price equilibrium)"}
+
+For $0<v\le\bar v$, define
+$$
+s^*(v)=\frac{\int_0^v y g(y)\,dy}{G(v)}
+      =\mathbb E[Y\mid Y<v].
+$$ {#eq-auctions-first-price-bid}
+
+Set $s^*(0)=0$. Then $(s^*,\ldots,s^*)$ is a Bayes–Nash equilibrium of the first-price auction.
+
+:::
+
+The number $\mathbb E[Y\mid Y<v]$ is a *conditional expectation* and it has a natural bidding interpretation. In equilibrium, a bidder with private value $v$ wins when the highest rival value $Y$ is below $v$. *The bidder's equilibrium bid is the average of $Y$ over the winning cases.*
+Since the bid increases with value, the highest-value bidder wins and the
+allocation is efficient.
+For $v>0$ this mean lies strictly between $0$ and $v$. 
+
+### Proof for uniformly distributed values 
+
+For uniform values on $[0,1]$, we get $G(v)=v^{n-1}$ and $g(v)=(n-1)v^{n-2}$. The strategy
+in (-@eq-auctions-first-price-bid) therefore has a simple form. For $v>0$,
+$$
+s^*(v)=\frac{1}{v^{n-1}}\int_0^v (n-1)y^{n-1}\,dy
+      =\frac{n-1}{n}v.
+$$
+This formula also gives $s^*(0)=0$. To prove that the symmetric profile $(s^*,\ldots,s^*)$ is a Bayes–Nash equilibrium, we must show that bidding $s^*(v_i)$ maximizes  expected utility for every possible bid of bidder $i$ when the rivals use $\mathbf s^*_{-i}$.
+
+*Proof.* Write $a=(n-1)/n$, so every rival $j$ bids $aV_j$. The expected utility of bidder $i$ with private value $v_i$ is computed in @sec-auctions-interim, equation (-@eq-EU-first-price). In our case, this formula becomes
+$$
+U_i(b_i,\mathbf s^*_{-i}\mid v_i)=
+\begin{cases}
+(v_i-b_i)(b_i/a)^{n-1}, & 0\le b_i\le a,\\
+v_i-b_i, & b_i>a.
+\end{cases}
+$$ {#eq-auctions-uniform-bid-utility}
+
+For $0<b_i<a$, the derivative of (-@eq-auctions-uniform-bid-utility) with respect to $b_i$ is
+$$
+\frac{1}{a}\left(\frac{b_i}{a}\right)^{n-2}
+\bigl((n-1)v_i-nb_i\bigr).
+$$
+Since 
+$$
+\frac{1}{a}\left(\frac{b_i}{a}\right)^{n-2} > 0,
+$$
+expected utility increases
+up to $\frac{n-1}{n}v_i=av_i$ and decreases after that point. For $b_i=0$ the
+value of (-@eq-auctions-uniform-bid-utility) is $0$. Thus $s^*(v_i)=av_i$ is a best
+response among all feasible bids. This holds for each bidder and each value,
+which proves the symmetric Bayes–Nash equilibrium for uniform values. $\square$
+
+## Examples of equilibrium bidding {#sec-auctions-bidding-examples}
+
+### Expected utility with two bidders
+
+With two bidders having uniform private values on $[0,1]$, the equilibrium strategy in a first-price auctions is $s^*(v)=v/2$. Suppose bidder $i$
+has value $v_i=0.8$ and the rival uses the strategy $s^*$. By
+(-@eq-auctions-uniform-bid-utility), bidder $i$'s expected utility is
+$2b_i(0.8-b_i)$ up to $b_i=0.5$ and $0.8-b_i$ thereafter.
+At the optimal bid $0.4$, bidder $i$ wins with probability $0.8$ and earns $0.4$
+on a win, giving expected utility $0.32$. Raising the bid to $0.5$ guarantees
+a win up to a probability-zero tie, but reduces expected utility to $0.30$.
+Beyond $0.5$, each further increase simply raises the price paid, as
+@fig-auctions-uniform-utility shows.
+
+![Expected utility as a function of the bid $b_i$ when bidder $i$ has value $0.8$.](../assets/figures/auctions-uniform-utility.svg){#fig-auctions-uniform-utility width=85% fig-alt="Expected utility starts at zero, peaks at 0.32 for a bid of 0.4, and falls to 0.30 at a bid of 0.5. Beyond 0.5 it falls linearly and crosses zero at a bid of 0.8."}
+
+With more rivals, the equilibrium bid is closer to the bidder’s value. With $n\to \infty$, the equilibrium bidding strategy in the first-price auction becomes truthful bidding.
+
+### Exponential values
+
+The equilibrium bid may not be a fixed fraction of value as in the case of uniform values. Take two bidders again, but let values have an exponential distribution with rate $\lambda =2$. Thus we assume that the private values are in the interval $[0,\infty)$. Note that the expected value of such a valuation if $1/\lambda=1/2$. Since $n=2$, we get $G(v)=1-e^{-2v}$
+and $g(v)=2e^{-2v}$. For $v>0$ the formula (-@eq-auctions-first-price-bid) becomes
+$$
+s^*(v)
+=\frac{\int_0^v 2y e^{-2y}\,dy}{1-e^{-2v}}
+=\frac{\tfrac12(1-e^{-2v})-v e^{-2v}}{1-e^{-2v}}
+=\frac12-\frac{v}{e^{2v}-1}.
+$$
+As $v$ grows, the probability of winning $\Pr(Y<v)$ tends to one and $s^*(v)$ tends to the rival's mean $1/2$. Thus even a bidder with
+a very high value bids less than $1/2$.
+
+![First-price equilibrium bids for uniform and exponential private values.](../assets/figures/auctions-equilibrium-bids.svg){#fig-auctions-equilibrium-bids width=100% fig-alt="For uniform values, equilibrium bids lie on straight lines below the bid-equals-value diagonal, with a steeper slope for five bidders than for two. For two bidders with exponential values, the bid curve increases toward one half."}
+
+## Bidder payments and seller revenue {#sec-auctions-revenue-equivalence}
+
+We will now analyze the auctions from the perspective of a seller. The seller can choose between the first-price and second-price auction *before values are drawn*. Which payment rule generates more revenue on average if bidders use the equilibrium strategies? 
+
+
+A bidder's **interim expected payment** $m(v)$ is the amount the bidder expects to pay after observing their value $v$. The payment is zero whenever the bidder loses. In both equilibria a bidder with value $v$ wins precisely when $Y<v$ (up to ties), which has probability $G(v)$.
+
+| Equilibrium | Payment on a win | Expected payment $m(v)$ |
+|:--|:--|:--:|
+| First-price, bid $s^*(v)$ | The known amount $s^*(v)$ | $G(v)s^*(v)$ |
+| Second-price, bid $v$ | The realization of highest rival value $Y$ | $\int_0^v y g(y)\,dy$ |
+
+By (-@eq-auctions-first-price-bid), the first-price bid $s^*(v)$ equals the mean
+second-price payment conditional on winning with probability $G(v)$. Thus the the common  expected payment in both auction formats is
+$$
+m(v)=\int_0^v y g(y)\,dy.
+$$ {#eq-auctions-interim-payment}
+
+
+
+
+::: {.callout-important appearance="minimal" icon="false" title="Proposition (Revenue equivalence, [@vickrey1961])"}
+
+Under the symmetric independent-private-values assumptions above, the
+first-price auction in the equilibrium (-@eq-auctions-first-price-bid) and the
+second-price auction in its truthful equilibrium give the seller the same
+expected revenue.
+
+:::
+
+*Proof.* The total seller's revenue is the sum of the bidders' payments.
+Before observing any values (ex ante stage), the expected payment of one bidder to the seller is
+$\int_0^{\bar v}m(v)f(v)\,dv$, where the density function $f$ describes the distribution of each private value. By symmetry and (-@eq-auctions-interim-payment),
+expected seller revenue in either auction is
+$$
+n\int_0^{\bar v}m(v) f(v)\,dv
+ =n\int_0^{\bar v}\left(\int_0^v y g(y)\,dy\right)f(v)\,dv.\qquad\square
+$$
+
+::: {.callout-note appearance="minimal" icon="false" title="Example"}
+
+Suppose two bidders have independent private values $V_1,V_2$, each uniform on $[0,1]$. The seller receives exactly one payment per auction because the loser pays zero. We can compute expected revenue either by adding the two bidders’ expected payments or by calculating the winner’s expected payment directly.
+
+In the first-price equilibrium, each bidder bids half their value. Consider bidder 1 with value $v$. They bid $v/2$ and win whenever $V_2<v$, which happens with probability $v$. The interim expected payment is therefore $m(v)=v(v/2)=v^2/2$. Averaging over bidder 1’s own value gives $\int_0^1 m(v)\,dv=1/6$. By symmetry, bidder 2 also pays $1/6$ in expectation, so expected seller revenue is $1/3$.
+
+Now consider the same auction from the winner’s perspective. Let $H=\max(V_1,V_2)$. Whichever bidder wins, their value is $H$ and they pay $H/2$. This is already the seller’s total revenue. Since $\Pr(H\le h)=h^2$ for $0\le h\le 1$, the density of $H$ is $2h$. Expected revenue is therefore
+$$
+\mathbb E[H/2]=\int_0^1 \frac h2\,2h\,dh=\frac13.
+$$
+
+
+In the truthful second-price equilibrium, the same bidder wins and pays $L=\min(V_1,V_2)$. Again, $L$ is the seller’s total revenue for that auction. Since $L+H=V_1+V_2$ and $\mathbb E[H]=2/3$, expected revenue is
+$$
+\mathbb E[L]=\frac12+\frac12-\frac23=\frac13.
+$$
+The two formats thus give the same revenue on average, although their realized payments can differ.
+
+:::

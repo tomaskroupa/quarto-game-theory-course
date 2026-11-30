@@ -1,0 +1,111 @@
+{
+  "source": "Instructor-supplied photograph of 13 classroom auction slips",
+  "transcription_notes": "Both bid fields transcribed from the original photograph. The instructor confirmed first-price bids 99 on slip 09 and 81 on slip 14 (the final uncrossed entry), and second-price bids 102 on slip 10 and 200 on slip 12. Slip 13 is absent; slip 14 is unpaired. No bids are clipped or replaced.",
+  "pairing": "Consecutive slip IDs: 01-02, 03-04, 05-06, 07-08, 09-10, 11-12. Slip 14 is unpaired.",
+  "value_distribution": {
+    "kind": "independent discrete uniform",
+    "minimum": 0,
+    "maximum": 100
+  },
+  "observations": [
+    {
+      "slip": "01",
+      "value": 80,
+      "first_price_bid": 50,
+      "second_price_bid": 30,
+      "pair": 1
+    },
+    {
+      "slip": "02",
+      "value": 28,
+      "first_price_bid": 27.9,
+      "second_price_bid": 26.9,
+      "pair": 1
+    },
+    {
+      "slip": "03",
+      "value": 67,
+      "first_price_bid": 66,
+      "second_price_bid": 67,
+      "pair": 2
+    },
+    {
+      "slip": "04",
+      "value": 81,
+      "first_price_bid": 80,
+      "second_price_bid": 80,
+      "pair": 2
+    },
+    {
+      "slip": "05",
+      "value": 90,
+      "first_price_bid": 89,
+      "second_price_bid": 90,
+      "pair": 3
+    },
+    {
+      "slip": "06",
+      "value": 86,
+      "first_price_bid": 83,
+      "second_price_bid": 75,
+      "pair": 3
+    },
+    {
+      "slip": "07",
+      "value": 56,
+      "first_price_bid": 50,
+      "second_price_bid": 50,
+      "pair": 4
+    },
+    {
+      "slip": "08",
+      "value": 93,
+      "first_price_bid": 70,
+      "second_price_bid": 62,
+      "pair": 4
+    },
+    {
+      "slip": "09",
+      "value": 77,
+      "first_price_bid": 99,
+      "second_price_bid": 5,
+      "pair": 5
+    },
+    {
+      "slip": "10",
+      "value": 98,
+      "first_price_bid": 95,
+      "second_price_bid": 102,
+      "pair": 5
+    },
+    {
+      "slip": "11",
+      "value": 45,
+      "first_price_bid": 45,
+      "second_price_bid": 51,
+      "pair": 6
+    },
+    {
+      "slip": "12",
+      "value": 79,
+      "first_price_bid": 79,
+      "second_price_bid": 200,
+      "pair": 6
+    },
+    {
+      "slip": "14",
+      "value": 98,
+      "first_price_bid": 81,
+      "second_price_bid": 62,
+      "pair": null
+    }
+  ],
+  "auction_rules": {
+    "reserve_price": 0,
+    "loser_payment": 0,
+    "bid_cap": null,
+    "first_price_payment": "Winner pays own bid",
+    "second_price_payment": "Winner pays rival bid",
+    "tie_breaking": "Uniform between tied highest bidders; no observed ties"
+  }
+}

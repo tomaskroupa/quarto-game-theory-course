@@ -30,6 +30,7 @@ book:
         - lectures/07-extensive-form-games.qmd
         - lectures/08-solving-extensive-form-games.qmd
         - lectures/09-auctions-1.qmd
+        - lectures/10-auctions-2.qmd
 
     - part: classroom-games/index.qmd
       chapters:
@@ -37,6 +38,7 @@ book:
         - classroom-games/instigation-game.qmd
         - classroom-games/hide-the-treasure.qmd
         - classroom-games/kuhn-poker.qmd
+        - classroom-games/auctions.qmd
         
 
 format:
