@@ -194,3 +194,53 @@ Start with $m=3$, $B=6$, and weights $w=(1,2,3)$. For the main experiments, use 
 
 
 
+## Predicting first-price bids from second-price auction data with risk-averse bidders{#sec-project-auction-bidding}
+
+An auction platform uses second-price auction and records only
+the price paid. It plans to switch to a first-price auction. How well
+can the old prices predict what a *risk-averse bidder* should bid under the new rule?
+This project extends an earlier CGT [auction assignment](https://cw.fel.cvut.cz/b241/courses/cgt/assignment4). 
+
+Risk aversion is the new assumption in this project. In the first-price auction studied in the lectures, bidders have quasi-linear utility: bidder $i$ receives $v_i-b_i$ when they win and zero when they lose. Here, winning yields utility $(v_i-b_i)^\rho$, where $0<\rho<1$, and losing still yields zero. Because this utility function is *concave*, the same extra euro of profit adds more utility when the bidder’s profit is small than when it is large. For example, a risk-averse bidder therefore prefers a sure profit of €5 to a 50–50 chance of earning €10 or nothing. In a first-price auction, this preference gives the bidder a reason to bid more aggressively: a higher bid sacrifices some profit if they win, but increases their chance of winning.
+
+**Auction model.** Each auction sells one item without a reserve price. In every
+round the same known number $n\ge 2$ of bidders draw independent private
+values from a common distribution $F$ on $[0,1]$. Assume truthful bidding in the historical second-price auctions, so the
+price paid is the second-highest of the $n$ values. The same $F$ and $n$ are used in the subsequent first-price auction.
+
+**Estimate the value distribution.** Generate $m$ independent historical second-price  auctions
+and give the estimator only their selling prices. Model $F$ as a beta distribution
+with unknown shape parameters $\alpha,\beta>0$. Derive the density of a selling
+price using [order statistics from Lecture 9](../lectures/09-auctions-1.qmd#sec-auctions-winning),
+then use it to construct and numerically maximize the log-likelihood of the
+observed prices.
+
+**Compute and test equilibrium bids.** In the first-price auction a bidder with
+value $v$ may bid $0\le b\le v$. Winning yields utility $(v-b)^\rho$ and losing
+yields zero. The exponent $\rho$ is common knowledge, with $0<\rho<1$ for
+risk-averse bidders and $\rho=1$ for the risk-neutral benchmark. Given a common
+value distribution $F$, the symmetric equilibrium bid for a bidder with value
+$v>0$ is
+
+$$
+s(v)=v-\int_0^v \left(\frac{F(t)}{F(v)}\right)^{(n-1)/\rho}\,dt,
+$$
+
+with $s(0)=0$. Use your fitted distribution in this formula and evaluate the
+integral numerically. To check your implementation, first take uniform values,
+so that $F(t)=t$, and evaluate the integral by hand. Compare your numerical
+bids with this expression for one risk-averse case and for $\rho=1$. In the
+latter case you should recover the [risk-neutral bid from Lecture 10](../lectures/10-auctions-2.qmd#sec-auctions-first-price-equilibrium).
+
+**Possible experiment setup.**
+
+- Generate price histories under uniform values ($\alpha=\beta=1$) and under two
+  beta distributions with opposite skews, such as $(2,5)$ and $(5,2)$. Repeat the
+  estimation at several history sizes and plot how closely the fitted bidding
+  curves track those computed from the true distribution.
+- In fresh first-price auctions drawn from the true distribution, let every rival
+  follow the fitted bidding function. For several bidder values, search over
+  feasible bids and measure the largest gain in expected utility from deviating.
+  Repeat with the true-distribution bidding function as a numerical benchmark.
+- Choose one further comparison. For example, how does risk aversion change the
+  [seller's average revenue](../lectures/10-auctions-2.qmd#sec-auctions-revenue-equivalence) across the two auction formats? 
