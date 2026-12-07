@@ -16,6 +16,7 @@ book:
     - lectures/08-solving-extensive-form-games.qmd
     - lectures/09-auctions-1.qmd
     - lectures/10-auctions-2.qmd
+    - lectures/11-mechanism-design.qmd
 
 format:
   typst:

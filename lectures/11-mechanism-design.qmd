@@ -1,0 +1,497 @@
+---
+title: "Mechanism design"
+---
+
+In the previous lectures we took the auction rules as given and asked how bidders would respond.
+In **mechanism design**, we start with a goal, such as maximizing welfare or expected revenue, and ask which rules will achieve it when bidders act in their own interests [@nisan2007agt, chap. 9; @roughgarden2016; @hartline2021, chaps. 2–3]. The applications of mechanism design are widespread. In 1994, the United States auctioned radio spectrum licenses simultaneously so that bidders could switch from one license to another as prices rose [@milgrom2000].
+In 2012, Google adapted the Vickrey–Clarke–Groves (VCG) mechanism to sell advertising space on web pages.
+When one large ad displaced several smaller ads, its price depended on the value the other advertisers lost [@varianHarris2014].
+
+Our first mechanism design problem is a single-item auction in which the highest bid wins. The seller wants the item to go to a bidder with the highest private value. Since these values are private, the design problem is to choose a payment rule that makes truthful bidding a weakly dominant strategy. *If the highest bid wins, what payment rule ensures that no bidder can gain by bidding above or below their true value, whatever the others bid?*
+
+## The winning threshold for one item {#sec-mechanism-threshold}
+
+Each of the $n\geq 2$ bidders has a private value $v_i\ge 0$
+and can submit any bid $b_i\ge 0$. The highest bid wins, with
+ties settled by a fixed priority order. Fix bidder $i$ and the
+rival bids $\mathbf b_{-i}$. The **winning threshold** is
+$\bar b_i:=\max_{j\ne i}b_j$.
+The allocation $x_i(\mathbf b)=x_i(b_i,\mathbf b_{-i})$ is zero below this threshold
+and one above it. In @fig-mechanism-single-item, bidder $i$ loses at
+equality.
+
+![The single-item allocation is a step at the highest rival bid $\bar b_i$.](../assets/figures/mechanism-single-item-threshold.svg){#fig-mechanism-single-item width=80% fig-alt="Allocation is zero below the highest rival bid and one above it. A filled lower endpoint and an open upper endpoint indicate losing the tie."}
+
+If bidder $i$ wins at price $p(\mathbf b)\geq 0$, their utility is
+$v_i-p(\mathbf b)$. Losing gives zero utility, and a bid of zero carries
+no charge even if it wins.
+
+Keep $\mathbf b_{-i}$ fixed and let $s,t$ be any two winning bids of bidder $i$. Assume that private values are $s$ and $t$, respectively, then
+truthfulness requires
+$$
+\begin{aligned}
+s-p(s,\mathbf b_{-i}) &\geq s-p(t,\mathbf b_{-i}),\\
+t-p(t,\mathbf b_{-i}) &\geq t-p(s,\mathbf b_{-i}).
+\end{aligned}
+$$
+Together these imply $p(s,\mathbf b_{-i})=p(t,\mathbf b_{-i})$, and write $c$ for their common value.
+
+1. If $c<\bar b_i$, choose a value $c<v_i<\bar b_i$. Bidding $v_i$
+   loses and gives utility zero. Any bid $b_i>\bar b_i$ wins at price
+   $c$ and gives utility $v_i-c>0$. This is in contradiction with optimality of truthful bidding, so  $c\geq\bar b_i$.
+2. If $c>\bar b_i$, choose a value $\bar b_i<v_i<c$. Bidding $v_i$
+   wins and gives utility $v_i-c<0$. A bid of zero costs nothing and
+   gives nonnegative utility whether it wins or loses. Once again, this is in contradiction with optimality of truthful bidding, so necessarily $c\leq\bar b_i$.
+
+Hence $p(\mathbf b)=c=\bar b_i$. Therefore, the winner pays the second-highest bid.
+
+
+## Single-parameter environments {#sec-mechanism-single-parameter}
+
+::: {.callout-note appearance="minimal" icon="false" title="Definition"}
+
+A **single-parameter environment** consists of bidders $N=\{1,\ldots,n\}$,
+a publicly known set of feasible allocations
+$\Omega\subseteq[0,\infty)^n$, and a private value $v_i\geq 0$ for each
+bidder $i$.
+
+:::
+
+The private value $v_i$ is per unit of allocation. At allocation $\mathbf y\in\Omega$, bidder $i$ receives quantity $y_i$
+and gets value $v_i y_i$. For example, in the single-item  auction, the allocations are $\Omega = \{ \mathbf y\in\{0,1\}^n \mid \sum_i y_i\leq 1\}$.
+With $k$ identical items and at most one per bidder, the same model
+applies with $\sum_i y_i\leq k$.
+
+
+Each bidder submits a **report**, or bid, $b_i\geq 0$. Write
+$\mathbf b=(b_1,\ldots,b_n)$ and let $\mathbf b_{-i}$ be the reports of
+all bidders other than $i$.
+
+::: {.callout-note appearance="minimal" icon="false" title="Definition"}
+
+A **direct mechanism** is a pair $(\mathbf x,\mathbf p)$ consisting of an
+**allocation rule** 
+$$
+\mathbf x:[0,\infty)^n\longrightarrow\Omega
+$$
+and a **payment rule**
+$$
+\mathbf p:[0,\infty)^n\longrightarrow[0,\infty)^n.
+$$
+
+:::
+
+At profile $\mathbf b$, bidder $i$ receives $x_i(\mathbf b)$, 
+pays $p_i(\mathbf b)$ to the seller, and the utility is
+$$
+u_i(\mathbf b\mid v_i)=v_i x_i(\mathbf b)-p_i(\mathbf b).
+$$
+The word *direct* means that each bidder is asked, “How much is one unit worth to you?” The amount they report is their bid, and it may differ from their actual private value. 
+
+
+::: {.callout-note appearance="minimal" icon="false" title="Definition"}
+
+A mechanism is **dominant-strategy incentive-compatible (DSIC)** if,
+for every bidder $i$, private value $v_i$, report $b_i$, and
+profile $\mathbf b_{-i}$,
+$$
+u_i(v_i,\mathbf b_{-i} \mid v_i) \ge u_i(b_i,\mathbf b_{-i}\mid v_i).
+$$
+
+It is **individually rational** if truthful reporting gives nonnegative
+utility for every profile of the other reports, $u_i(v_i,\mathbf b_{-i} \mid v_i) \geq 0.$
+
+It is **efficient** if truthful reports produce a welfare-maximizing
+allocation:
+$$ 
+\sum_{i=1}^n v_i x_i(v_1,\dots,v_n) = \max_{\mathbf y\in\Omega}
+\sum_{i=1}^n v_i y_i.
+$$
+
+:::
+
+DSIC says that truth telling is a weakly dominant strategy. The
+inequality holds for each profile of rival reports, so a bidder can use
+it without knowing how rivals bid or how their values are distributed.
+
+
+
+## Monotone allocation and truthful payments {#sec-mechanism-myerson}
+
+Fix bidder $i$ and the rival reports $\mathbf b_{-i}$. How should the
+allocation to bidder $i$ change when the bidder raises $b_i$?
+
+::: {.callout-note appearance="minimal" icon="false" title="Definition"}
+
+An allocation rule $\mathbf x$ is **monotone** if, for every $i$ and
+every $\mathbf b_{-i}$, the function
+$x_i(.,\mathbf b_{-i})$ is nondecreasing.
+
+:::
+
+For one item, monotonicity means that once a bidder
+wins, raising their bid cannot turn that win into a loss.
+
+### Myerson's payment formula
+
+::: {.callout-important appearance="minimal" icon="false" title="Proposition (Myerson's lemma)"}
+
+A single-parameter allocation rule $\mathbf x$ admits DSIC payments $\mathbf p$ if and only if $\mathbf x$
+is monotone. With the normalization $p_i(0,\mathbf b_{-i})=0$, the payment
+rule $\mathbf p$ is unique and equals
+$$
+p_i(\mathbf b)
+=b_i x_i(\mathbf b)-\int_0^{b_i}x_i(t,\mathbf b_{-i})\,dt.
+$$ {#eq-mechanism-payment}
+These payments are nonnegative, and the resulting mechanism is
+individually rational [@myerson1981].
+
+:::
+
+
+
+For example, in the single-item auction in which the winner is the highest bidder, a winning bid $b_i>\bar b_i$ gets one unit.
+The allocation was zero up to the threshold, so the integral in
+(-@eq-mechanism-payment) is $b_i-\bar b_i$. The payment is therefore
+$b_i-(b_i-\bar b_i)=\bar b_i$. Thus the winner pays the second-highest bid and all other bidders pay zero. We have recovered the second-price auction from Myerson’s payment formula.
+
+Now suppose there are $k<n$ identical items and each bidder can receive
+at most one. The $k$ highest bidders each win one item. If any winner
+lowered their bid below the highest losing bid, the highest losing bidder
+would take their place. This makes the highest losing bid the winning
+threshold for every winner, so each pays the $(k+1)$st highest bid.
+
+
+The product $b_i x_i(\mathbf b)$ is the area of a rectangle. Subtracting
+the area under the allocation curve gives the payment - see
+@fig-mechanism-payment. At a truthful report $b_i=v_i$, the area under
+the curve is the bidder's utility.
+
+![A monotone allocation rule and its associated payment.](../assets/figures/mechanism-payment-area.svg){#fig-mechanism-payment width=100% fig-alt="A nondecreasing staircase allocation. At a marked bid, a rectangle extends up to the allocated quantity. The area above the staircase and inside the rectangle is the payment; the area below the staircase is truthful utility."}
+
+In the right panel the bidder receives $a_2$. The first $a_1$ units
+cost $\tau_1$ per unit and the additional $a_2-a_1$ units cost $\tau_2$
+per unit. The red area is therefore $\tau_1a_1+\tau_2(a_2-a_1)$.
+
+### Application to sponsored search {#sec-mechanism-applications}
+
+An internet search page has $k$ advertising slots. Slot $j$ has a known
+*click-through rate* $\alpha_j$, the probability that the end user clicks on the slot. Assume $\alpha_1>\cdots>\alpha_k>0$. There are $n$ advertisers. Each
+advertiser $i$ has a private value $v_i$ per click and submits a bid $b_i$
+per click. Each advertiser can receive at most one slot.
+
+We consider the allocation rule $\mathbf x$ ranking advertisers by bid, breaking ties by a fixed
+priority order. The highest bidder gets slot 1, the second highest gets
+slot 2, and so on until either all advertisers or all slots are assigned. The allocation
+$x_i(\mathbf b)$ is defined by
+$$
+x_i(\mathbf b) = \begin{cases}
+\alpha_j & \text{$i$ gets slot $j$,}\\
+0 & \text{otherwise.}
+\end{cases}
+$$
+Thus $v_i x_i(\mathbf b)$ is the expected value of advertiser $i$ per display of the page.
+At truthful bids, this rule maximizes welfare. Indeed, if a higher-value advertiser
+occupied a worse slot than a lower-value advertiser, swapping them would
+increase welfare. With more advertisers than
+slots, an unassigned advertiser has click probability zero, so the same
+argument applies.
+
+With rival bids $\mathbf b_i$ fixed, raising one's bid $b_i$ can only maintain or improve
+the assigned click-through rate. The allocation rule is therefore nondecreasing
+in one's own bid. Myerson's lemma now gives the unique payment rule
+that makes truthful bidding optimal and charges zero at a bid of zero.
+
+For example, let $n=k=3$ and $b_2>b_1>b_3$, so the allocation is $\mathbf x(\mathbf b)=(\alpha_2,\alpha_1,\alpha_3)$. The advertiser 2's payment according to Myerson's payment formula is
+$$
+\begin{aligned}
+p_2(\mathbf b)
+&= b_2\alpha_1-\int_0^{b_2} x_2(t,\mathbf b_{-2})\,dt\\
+&= b_2\alpha_1-
+   \bigl[b_3\alpha_3+(b_1-b_3)\alpha_2+(b_2-b_1)\alpha_1\bigr]\\
+&= b_3(\alpha_2-\alpha_3)+b_1(\alpha_1-\alpha_2).
+\end{aligned}
+$$
+
+In general, for $n\geq k$, number the advertisers in descending bid order,
+$b_1\geq\cdots\geq b_n$, and set $\alpha_{k+1}=0$. The advertiser in
+slot $i$ pays
+$$
+p_i(\mathbf b)=\sum_{j=i}^k b_{j+1}(\alpha_j-\alpha_{j+1}).
+$$
+
+
+## Seller revenue {#sec-mechanism-revenue}
+
+We begin by studying how a reserve price affects revenue of the seller in a second-price auction. We then ask whether any other DSIC mechanism can earn more.
+
+A seller can announce a **reserve price** $r\ge 0$ before bidding begins. If every bid is below $r$, the seller keeps the item. Otherwise a highest bidder wins. The winning threshold becomes $\max\{r,\bar b_i\}$, so this is what the winner pays in the second-price auction. With a single bidder we
+take $\bar b_i=0$. @fig-mechanism-reserve shows which threshold determines
+the price for two bidders with values in $[0,100]$ and a reserve of $50$.
+
+![](../assets/figures/mechanism-reserve-thresholds.svg){#fig-mechanism-reserve width=100% fig-alt="Two step allocation rules. If the rival bid is below 50, allocation changes at 50. If the rival bid is above 50, allocation changes at the rival bid."}
+
+The auction with a reserve is still DSIC and individually rational. If both
+bidders value the item positively but below $50$, truthful bids leave it
+unsold. Allocating it to either bidder would create positive welfare.
+What does the seller gain by sometimes giving up a sale?
+
+::: {.callout-note appearance="minimal" icon="false" title="Example: choosing a price for one bidder"}
+A seller offers one item to a single bidder whose value $V$ is
+uniform on $[0,1]$. The seller chooses a price $r\in[0,1]$. The bidder receives the item and pays $r$ when
+$V\geq r$, and otherwise receives nothing and pays zero. The probability of a sale is $1-r$, so the expected revenue is $r(1-r)$. The optimal price is $r^*=1/2$ and the maximal expected revenue is $1/4$.
+:::
+
+::: {.callout-note appearance="minimal" icon="false" title="Example: two bidders with uniform values"}
+
+Consider two bidders with independent uniform values $V_1,V_2$ on $[0,1]$ as in
+@sec-auctions-revenue-equivalence. The second-price auction withour the reserve price
+earns $\mathbb E[\min(V_1,V_2)]=1/3$ to the seller. Now, introduce a reserve $r=1/2$. Each truthful
+bid reaches the reserve with probability $1/2$.
+
+When each bid $V_i$ reaches above the reserve, it can be viewed as uniform random variable $W_i:=1/2+1/2V_i$ on $[1/2,1]$. Then the lower bid $\min(W_1,W_2)$ has the expected value $\mathbb E[\min(W_1,W_2)]=2/3.$ 
+
+| Bids $\ge 1/2$ | Probability | Payment to the seller |
+|:--|:--:|:--|
+| Neither | $1/4$ | $0$ (no sale) |
+| Exactly one | $1/2$ | $1/2$ (the reserve) |
+| Both | $1/4$ | Lower bid (mean $2/3$) |
+
+Thus the expected seller revenue is
+$$
+\frac14\cdot 0+\frac12\cdot\frac12+\frac14\cdot\frac23
+=\frac5{12}.
+$$
+Compared to the case without reserve, the introduction of  reserve raises expected revenue from $1/3$ to $5/12$ and leaves
+the item unsold with probability $1/4$. Is there a better reserve than $1/2$ for two bidders?
+
+:::
+
+
+### The optimal reserve price
+
+Consider a single-item auction with $n$ bidders. Assume independent private values
+$V_1,\ldots,V_n$ with a common distribution function $F$ on
+$[0,\bar v]$ and a positive density $f$ on $(0,\bar v)$. The upper
+endpoint may be $+\infty$, assuming finite expected value. The seller
+knows $F$, although each realized value is private. The expected seller revenue is then
+$$
+\mathbb E\left[\sum_{i=1}^n p_i(\mathbf V)\right]
+$$
+under truthful reports (bids), where $\mathbf V=(V_1,\dots,V_n)$. In order to compute the expected revenue, we will need the following notion.
+
+::: {.callout-note appearance="minimal" icon="false" title="Definition"}
+
+The **virtual valuation** associated with $F$ is a function
+$$
+\varphi(v)=v-\frac{1-F(v)}{f(v)}, \qquad v\in [0,\bar v].
+$$
+
+:::
+
+The virtual valuation is the seller's *marginal revenue* from increasing
+the probability of sale. To see this, suppose the seller offers the item
+to one bidder at price $r$. Lowering the price to $r-h$, with $0<h<r$,
+increases the sale probability by $F(r)-F(r-h)$. Each sale under the new condition
+earns $r-h$. Whenever the bidder would already have bought at $r$, the
+price cut gives the bidder $h$ more utility and the seller $h$ less
+revenue. This happens with probability $1-F(r)$, so the change in
+expected revenue is $$\Delta R:=(r-h)[F(r)-F(r-h)]-h(1-F(r)).$$ At any interior
+price $r$ where $F'(r)=f(r)>0$, we have $$\lim_{h\to 0^+}\frac{F(r)-F(r-h)}{h}= f(r).$$ Then
+$$
+\lim_{h\to 0^+}\frac{\Delta R}{F(r)-F(r-h)}
+=r-\frac{1-F(r)}{f(r)}=\varphi(r).
+$$
+
+Using Myerson's lemma, we can express the expected revenue as 
+$$
+\mathbb E\left[\sum_{i=1}^n p_i(\mathbf V)\right]
+=\mathbb E\left[\sum_{i=1}^n
+\varphi(V_i)x_i(\mathbf V)\right].
+$$ {#eq-mechanism-virtual-revenue}
+
+
+
+The right-hand side of (-@eq-mechanism-virtual-revenue) is an
+*expected virtual welfare*. It expresses expected revenue in terms of
+the allocation $\mathbf x$ satisfying the conditions of Myerson's lemma. 
+
+Let the bidders’ private values be $v_1,\ldots,v_n$. To maximize virtual welfare, let the bidder $i$ have the highest virtual valuation. If $\varphi(v_i)>0$, award the item to bidder $i$. If $\varphi(v_i)<0$, keep the item. At equality, either choice gives zero. When $\varphi$ is nondecreasing, the cutoff at zero corresponds to a reserve price.
+
+::: {.callout-important appearance="minimal" icon="false" title="Proposition [@myerson1981]"}
+
+Suppose the independent private values have the same distribution, $\varphi$ is nondecreasing with $\varphi(r^*)=0$ for some reserve $r^*$.
+Among DSIC, individually rational single-item mechanisms with nonnegative
+payments, a second-price auction with reserve $r^*$ maximizes expected
+revenue.
+
+:::
+
+The reserve $r^*$ depends only on $F$, so *the same reserve is optimal for any number of bidders*. We will show how the optimal reserve price $r^*$ can be computed in two simple cases.
+
+
+::: {.callout-note appearance="minimal" icon="false" title="Example: uniform values"}
+
+For the uniform distribution on $[0,1]$, the virtual valuation is $\varphi(v)=2v-1$. Its zero is $r^*=1/2$, so the expected revenue in a second-price auction with any number of bidders $n$ attains the maximum for the reserve price $1/2$.
+
+:::
+
+::: {.callout-note appearance="minimal" icon="false" title="Example: log-logistic values"}
+
+Suppose the $n$ bidders' private values are drawn independently from the *log-logistic (Fisk)
+distribution* with scale $1$ and shape $2$. Its distribution function and density are
+$$
+F(v)=\frac{v^2}{1+v^2},
+\qquad
+f(v)=\frac{2v}{(1+v^2)^2},
+\qquad v\geq 0.
+$$
+The expected value of a valuation is then $\pi/2$.
+
+For $v>0$, the virtual valuation is
+$$
+\varphi(v)
+=v-\frac{1-F(v)}{f(v)}
+=v-\frac{1+v^2}{2v}
+=\frac12\left(v-\frac1v\right).
+$$
+This function is strictly increasing and crosses zero at $r^*=1$.
+Hence the revenue-maximizing auction is a second-price auction with reserve $r^*=1$ for every $n\geq 1$. Observe that the optimal reserve price is lower than the mean of valuation in this case.
+
+:::
+
+## Multi-parameter environments {#sec-mechanism-multi-parameter}
+
+In a single-item auction, the seller asks each bidder, “What is this
+item worth to you?” Now suppose two *distinct* items are for sale and each
+bidder can receive at most one. The seller asks the same question about
+each item separately. In the example below, bidder 1 would truthfully
+report $(5,3)$ because item 1 is worth $5$ to them and item 2 is worth
+$3$. Receiving neither item is worth zero.
+
+The two item values can vary separately, so this is a *multi-parameter*
+auction. An allocation $\omega$ specifies what each bidder receives.
+Bidder $i$'s *valuation function* assigns a number $v_i(\omega)$ to that
+allocation, namely the value of what they receive. If the rules also
+allow a bidder to receive both items, the bidder
+must specify what the pair is worth. In the bundle example below, one
+bidder values either item alone at zero but the pair at $15$.
+
+::: {.callout-note appearance="minimal" icon="false" title="Definition"}
+
+In a **multi-parameter environment**, $\Omega$ is a finite set of
+outcomes and bidder $i$ has a private **valuation function**
+$v_i:\Omega\to[0,\infty)$. A report is a function
+$b_i:\Omega\to[0,\infty)$. A mechanism selects an outcome
+$\omega^*=x(\mathbf b)\in\Omega$ and charges payments $p_i(\mathbf b)$.
+Bidder $i$'s utility is thus
+$$
+u_i(\mathbf b\mid v_i)=v_i(x(\mathbf b))-p_i(\mathbf b).
+$$
+
+:::
+
+A truthful report now specifies the bidder's value for every outcome.
+DSIC requires that reporting this whole function truthfully be optimal
+for every profile of the other reports.
+
+::: {.callout-note appearance="minimal" icon="false" title="Example: two distinct items"}
+
+There are two distinct items, labelled 1 and 2, and two bidders.
+Each bidder may receive at most one item and values receiving no
+item at zero. Their values for the individual items are:
+
+$$
+\begin{array}{c|rr}
+  \text{Bidder} & \text{Item 1} & \text{Item 2} \\ \hline
+  1 & 5 & 3 \\
+  2 & 8 & 4
+\end{array}
+$$
+Write an outcome as $(s_1,s_2)$, where $s_i=0$ means that bidder $i$
+receives nothing and $s_i=j$ means that bidder $i$ receives item $j$.
+Then
+$$
+\Omega=\{(0,0),(0,1),(0,2),(1,0),(2,0),(1,2),(2,1)\}.
+$$
+Since the items
+cannot both be assigned to the same bidder, the assignment $(2,1)$ gives $3+8=11$, which is the maximal social welfare. 
+:::
+
+A bidder may value two items more together than separately. A *combinatorial auction* lets bidders express such preferences by bidding on bundles of items.
+
+::: {.callout-note appearance="minimal" icon="false" title="Example: values for bundles"}
+
+A seller has two items, $a$ and $b$, and there are three bidders. A bidder can
+receive either item, both items, or neither. No item can be assigned
+to more than one bidder. Values depend only on the bundle received:
+
+$$
+\begin{array}{c|rrrr}
+  \text{Bidder} & \varnothing & \{a\} & \{b\} & \{a,b\} \\ \hline
+  1 & 0 & 10 & 0 & 10 \\
+  2 & 0 & 0 & 10 & 10 \\
+  3 & 0 & 0 & 0 & 15
+\end{array}
+$$
+There are $16$ outcomes. Specifically, write $\Omega=\{0,1,2,3\}\times \{0,1,2,3\}$. For example, $(1,2)$ gives $a$ to bidder 1 and $b$ to bidder 2, while $(3,3)$ gives the whole bundle to bidder 3. The welfare maximizing outcome is $(1,2)$ with welfare $20$. 
+:::
+
+Which price should the bidders be charged? For example, consider bidder 1. Without bidder 1, the efficient allocation gives the bundle to bidder 3. The other bidders’ maximum welfare is then $15$. With bidder 1 present, bidders 2 and 3 receive items worth a total of $10$. Bidder 1 pays the difference, $15-10=5$. The next section applies this pricing rule to every bidder.
+
+## The Vickrey–Clarke–Groves mechanism {#sec-mechanism-vcg}
+
+The **Vickrey–Clarke–Groves (VCG) mechanism** selects an outcome
+maximizing total reported value:
+$$
+\omega^*=x(\mathbf b)\in\arg\max_{\omega\in\Omega}
+\sum_{j=1}^n b_j(\omega).
+$$
+Use a fixed rule to choose among maximizing outcomes. For each bidder $i$, define
+$$
+H_i(\mathbf b_{-i})=\max_{\omega\in\Omega}\sum_{j\ne i}b_j(\omega).
+$$
+This is the best total value the other bidders can obtain when bidder
+$i$'s value is ignored. The **Clarke pivot payment** is
+$$
+p_i(\mathbf b)=H_i(\mathbf b_{-i})
+-\sum_{j\ne i}b_j(\omega^*).
+$$ {#eq-mechanism-vcg-payment}
+
+Thus bidder $i$ pays the welfare loss their presence imposes on the
+others. In our allocation examples, ignoring bidder $i$ is equivalent
+to allocating the goods among the remaining bidders.
+
+::: {.callout-note appearance="minimal" icon="false" title="Example: values for bundles (ctnd.)"}
+
+At truthful
+reports, (-@eq-mechanism-vcg-payment) gives:
+
+| Bidder $i$ | $H_i(\mathbf b_{-i})$ | $\sum\limits_{j\ne i}b_j(\omega^*)$ | $p_i(\mathbf b)$ |
+|:--:|:--:|:--:|:--:|
+| 1 | 15 | 10 | 5 |
+| 2 | 15 | 10 | 5 |
+| 3 | 20 | 20 | 0 |
+
+Bidder 2 imposes the same cost as bidder 1. Removing bidder 3 leaves
+the efficient allocation unchanged, so their payment is zero. The
+truthful utilities are $(5,5,0)$ and the seller receives $10$.
+Together they account for the full welfare of $20$.
+
+:::
+
+The same payment rule applies when there is only one item. If the winner withdrew, the rival with the highest value would receive the item. When the winner receives it, every rival receives nothing. The loss to the rivals is therefore the highest rival value, so this is the winner’s pivot payment. Under truthful bidding, it equals the highest rival bid, which is exactly the threshold price in the second-price auction.
+
+VCG chooses an allocation that maximizes total reported value. Each bidder pays the loss in value that their presence causes the others. The proposition states what these two rules imply for bidding and for the resulting allocation.
+
+
+::: {.callout-important appearance="minimal" icon="false" title="Proposition (VCG)"}
+
+The VCG mechanism
+with pivot payments is DSIC, efficient, and individually rational. Its
+payments are nonnegative.
+
+:::
+
+
+
