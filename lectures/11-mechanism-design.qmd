@@ -38,10 +38,10 @@ Together these imply $p(s,\mathbf b_{-i})=p(t,\mathbf b_{-i})$, and write $c$ fo
 
 1. If $c<\bar b_i$, choose a value $c<v_i<\bar b_i$. Bidding $v_i$
    loses and gives utility zero. Any bid $b_i>\bar b_i$ wins at price
-   $c$ and gives utility $v_i-c>0$. This is in contradiction with optimality of truthful bidding, so  $c\geq\bar b_i$.
+   $c$ and gives utility $v_i-c>0$. This is in contradiction with optimality of truthful bidding.
 2. If $c>\bar b_i$, choose a value $\bar b_i<v_i<c$. Bidding $v_i$
    wins and gives utility $v_i-c<0$. A bid of zero costs nothing and
-   gives nonnegative utility whether it wins or loses. Once again, this is in contradiction with optimality of truthful bidding, so necessarily $c\leq\bar b_i$.
+   gives nonnegative utility whether it wins or loses. Once again, this is in contradiction with optimality of truthful bidding.
 
 Hence $p(\mathbf b)=c=\bar b_i$. Therefore, the winner pays the second-highest bid.
 
@@ -197,7 +197,7 @@ increase welfare. With more advertisers than
 slots, an unassigned advertiser has click probability zero, so the same
 argument applies.
 
-With rival bids $\mathbf b_i$ fixed, raising one's bid $b_i$ can only maintain or improve
+With rival bids $\mathbf b_{-i}$ fixed, raising one's bid $b_i$ can only maintain or improve
 the assigned click-through rate. The allocation rule is therefore nondecreasing
 in one's own bid. Myerson's lemma now gives the unique payment rule
 that makes truthful bidding optimal and charges zero at a bid of zero.
