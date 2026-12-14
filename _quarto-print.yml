@@ -17,6 +17,7 @@ book:
     - lectures/09-auctions-1.qmd
     - lectures/10-auctions-2.qmd
     - lectures/11-mechanism-design.qmd
+    - lectures/12-coalitional-games.qmd
 
 format:
   typst:

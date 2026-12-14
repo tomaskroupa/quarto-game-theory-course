@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="254" viewBox="0 0 520 254" role="img" aria-labelledby="title description">
+  <title id="title">Minimum-cost connections to the energy provider</title>
+  <desc id="description">The minimum spanning tree uses connections from provider 0 to city 1 at cost 2, from 0 to city 2 at cost 1, and from 2 to city 3 at cost 2. Other possible connections are 0 to 3 at cost 4, 1 to 3 at cost 3, and 1 to 2 at cost 4.</desc>
+  <g fill="none" stroke="#78868c" stroke-width="1.8" stroke-dasharray="5 4">
+    <path d="M56 126 288 33"/>
+    <path d="M188 126 288 33"/>
+    <path d="M188 126 288 219"/>
+  </g>
+  <g fill="none" stroke="#2563a6" stroke-width="4">
+    <path d="M188 126H56L288 219V33"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" fill="#263a42">
+    <text x="144" y="77">4</text>
+    <text x="229" y="77">3</text>
+    <text x="233" y="191">4</text>
+    <g fill="#174c83" font-weight="bold">
+      <text x="122" y="116">2</text>
+      <text x="146" y="185">1</text>
+      <text x="303" y="131">2</text>
+    </g>
+    <circle cx="56" cy="126" r="18" fill="#24414c"/>
+    <text x="56" y="132" font-weight="bold" fill="#fff">0</text>
+    <text x="53" y="165">provider</text>
+    <g fill="#f3f7fa" stroke="#324c56" stroke-width="1.8">
+      <circle cx="188" cy="126" r="17"/>
+      <circle cx="288" cy="219" r="17"/>
+      <circle cx="288" cy="33" r="17"/>
+    </g>
+    <text x="188" y="132">1</text>
+    <text x="288" y="225">2</text>
+    <text x="288" y="39">3</text>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#263a42">
+    <path d="M342 98h31" stroke="#2563a6" stroke-width="4"/>
+    <text x="383" y="104">Selected link</text>
+    <path d="M342 135h31" stroke="#78868c" stroke-width="1.8" stroke-dasharray="5 4"/>
+    <text x="383" y="141">Unused link</text>
+    <text x="342" y="187" font-weight="bold" fill="#174c83">Total cost = 5</text>
+  </g>
+</svg>

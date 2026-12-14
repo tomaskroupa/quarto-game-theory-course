@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="254" viewBox="0 0 460 254" role="img" aria-labelledby="title description">
+  <title id="title">The core of the three-city savings game</title>
+  <desc id="description">City 1 saves zero. The solid segment joins the savings vectors (0,0,2) and (0,1,1). Beyond it the savings of cities 1 and 3 together fall below one.</desc>
+  <g stroke="#d7dfe2" fill="none">
+    <path d="M56 50H306M56 130H306M306 50V210"/>
+  </g>
+  <g stroke="#50656e" stroke-width="1.6" fill="none">
+    <path d="M56 19V210H355M51 26L56 18L61 26M348 205L356 210L348 215"/>
+    <path d="M51 50H56M51 130H56M181 210V215M306 210V215"/>
+  </g>
+  <path d="M181 49V210" stroke="#78868c" stroke-width="1.6" stroke-dasharray="4 4"/>
+  <path d="M181 130L306 210" stroke="#78868c" stroke-width="2" stroke-dasharray="6 4"/>
+  <path d="M56 50L181 130" stroke="#2563a6" stroke-width="5"/>
+  <g fill="#174c83" stroke="white" stroke-width="1.2">
+    <circle cx="56" cy="50" r="5"/>
+    <circle cx="181" cy="130" r="5"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#263a42">
+    <g text-anchor="middle">
+      <text x="56" y="234">0</text>
+      <text x="181" y="234">1</text>
+      <text x="306" y="234">2</text>
+    </g>
+    <g text-anchor="end">
+      <text x="43" y="55">2</text>
+      <text x="43" y="135">1</text>
+    </g>
+    <text x="24" y="24" font-size="19">x₃</text>
+    <text x="367" y="216" font-size="19">x₂</text>
+    <text x="67" y="37" fill="#174c83">(0, 0, 2)</text>
+    <text x="193" y="120" fill="#174c83">(0, 1, 1)</text>
+    <text x="181" y="37" text-anchor="middle" fill="#50656e">x₂ = 1</text>
+    <text x="289" y="162">x₂ + x₃ = 2</text>
+    <path d="M281 158L247 172" stroke="#78868c" stroke-width="1.2"/>
+  </g>
+</svg>

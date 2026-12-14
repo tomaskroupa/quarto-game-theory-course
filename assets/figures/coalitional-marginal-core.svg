@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="534" height="322" viewBox="0 0 534 322" role="img" aria-labelledby="title description">
+  <title id="title">The six marginal vectors are the vertices of the core</title>
+  <desc id="description">The outer triangle contains all nonnegative allocations summing to three. Imposing the three pair constraints cuts off its corners. The remaining hexagon has the six permutations of (0,1,2) as its vertices.</desc>
+  <path d="M50 278 266 29 482 278Z" fill="#f3f6f7" stroke="#72828a" stroke-dasharray="6 4" stroke-width="1.5"/>
+  <path d="M194 278 122 195 194 112 338 112 410 195 338 278Z" fill="#deebf7" stroke="#2563a6" stroke-width="2.7"/>
+  <g fill="#174c83" stroke="#fff" stroke-width="1.1">
+    <circle cx="194" cy="278" r="4.7"/>
+    <circle cx="122" cy="195" r="4.7"/>
+    <circle cx="194" cy="112" r="4.7"/>
+    <circle cx="338" cy="112" r="4.7"/>
+    <circle cx="410" cy="195" r="4.7"/>
+    <circle cx="338" cy="278" r="4.7"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" fill="#174c83">
+    <g fill="#526770" font-size="16">
+      <text x="266" y="20">(0, 0, 3)</text>
+      <text x="50" y="302">(3, 0, 0)</text>
+      <text x="482" y="302">(0, 3, 0)</text>
+    </g>
+    <text x="183" y="107" text-anchor="end">(1, 0, 2)</text>
+    <text x="349" y="107" text-anchor="start">(0, 1, 2)</text>
+    <text x="111" y="192" text-anchor="end">(2, 0, 1)</text>
+    <text x="421" y="192" text-anchor="start">(0, 2, 1)</text>
+    <text x="194" y="302">(2, 1, 0)</text>
+    <text x="338" y="302">(1, 2, 0)</text>
+    <text x="266" y="201" font-size="20" font-weight="bold">Core</text>
+  </g>
+</svg>

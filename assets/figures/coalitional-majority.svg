@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="280" viewBox="0 0 520 280" role="img" aria-labelledby="title description">
+  <title id="title">In three-player majority voting each winning pair requires a different edge</title>
+  <desc id="description">Nonnegative payoffs summing to one form a triangle. Satisfying pair 12 requires x₃ = 0 on the bottom edge, pair 13 requires x₂ = 0 on the left edge, and pair 23 requires x₁ = 0 on the right edge. No point lies on all three edges.</desc>
+  <path d="M92 218 260 40 428 218Z" fill="#f3f6f7"/>
+  <g fill="none" stroke-width="3.5">
+    <path d="M92 218 260 40" stroke="#ad513c" stroke-dasharray="9 3"/>
+    <path d="m260 40 168 178" stroke="#13736e" stroke-dasharray="3 3"/>
+    <path d="M92 218h336" stroke="#2563a6"/>
+  </g>
+  <g fill="#263a42">
+    <circle cx="92" cy="218" r="4"/>
+    <circle cx="428" cy="218" r="4"/>
+    <circle cx="260" cy="40" r="4"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" fill="#263a42">
+    <text x="260" y="23">(0, 0, 1)</text>
+    <text x="260" y="168">x₁ + x₂ + x₃ = 1</text>
+    <text x="82" y="244">(1, 0, 0)</text>
+    <text x="438" y="244">(0, 1, 0)</text>
+    <text x="260" y="244" fill="#174c83">Pair 12 requires x₃ = 0</text>
+    <text x="165" y="121" transform="rotate(-46.7 165 121)" fill="#963e2c">Pair 13 requires x₂ = 0</text>
+    <text x="355" y="121" transform="rotate(46.7 355 121)" fill="#0b615c">Pair 23 requires x₁ = 0</text>
+  </g>
+</svg>

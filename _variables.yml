@@ -5,6 +5,59 @@
 # Extensive-form entries share rules and register their canonical diagram paths.
 
 games:
+  three_city_network:
+    name: "Savings from a shared network"
+    rules: |
+      Three cities, $N=\{1,2,3\}$, need to connect to an energy provider
+      at vertex $0$. Only the cities are players. A coalition $A$ can build
+      links on $A\cup\{0\}$ and must connect each of its cities to the
+      provider, possibly through another city in $A$.
+
+  council_voting:
+    name: "Voting with permanent members"
+    rules: |
+      There are 15 voters, five of whom are permanent members. Each voter
+      votes yes or no. A coalition of yes voters wins if it contains all
+      five permanent members and at least four of the other ten voters.
+
+  three_voter_majority:
+    name: "Three-player majority"
+    rules: |
+      Three players vote on how to distribute one unit of divisible worth.
+      Any two players can secure the unit. Thus $v(A)=1$ when $|A|\geq 2$
+      and $v(A)=0$ otherwise.
+
+  asymmetric_pairs:
+    name: "Three pairs of unequal worth"
+    rules: |
+      Each player alone earns zero. Pairs $12$ and $23$ earn one each,
+      pair $13$ earns two, and the grand coalition earns three.
+
+  indispensable_partner:
+    name: "An indispensable partner"
+    rules: |
+      Players 2 and 3 can each earn 10 by working with player 1. Together
+      all three still earn 10. Every other coalition earns zero.
+
+  competing_pairs:
+    name: "Competing claims from three pairs"
+    rules: |
+      There are three players. Each singleton earns zero, each pair
+      earns four, and the grand coalition earns five.
+
+  productive_pairs:
+    name: "One unit for each pair"
+    rules: |
+      In a group of three players, each pair within a coalition produces
+      one unit of worth. Thus $v(A)=|A|(|A|-1)/2$. The empty coalition
+      and singletons earn zero, each pair earns one, and all three earn three.
+
+  three_unit_pairs:
+    name: "Equal gains from the second and third players"
+    rules: |
+      A singleton earns zero, each pair earns three, and all three players
+      together earn six.
+
   cournot_duopoly:
     name: "Cournot duopoly with seven quantity choices"
     matrix: |

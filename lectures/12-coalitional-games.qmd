@@ -1,0 +1,374 @@
+---
+title: "Coalitional games"
+---
+
+In the preceding lectures we described how the strategies chosen by the players determine their payoffs and how to recover equilibrium strategies. **Coalitional game theory** studies cooperation. *What can a coalition of
+players achieve by acting together?* For each possible coalition, imagine
+that its members have agreed on a joint plan and have already carried
+it out. We take as given the total payoff they can secure in this way.
+The strategies they used and the negotiations that led to their
+agreement are outside the model
+[@maschler2020, chaps. 17–18; @shoham2008, chap. 12].
+
+We consider only games with **transferable utility** (TU). Payoffs are
+measured in a common unit, and a player can transfer one unit to another
+player at a cost of exactly one unit. The members of a coalition can therefore
+agree on any division of their joint payoff. They may all benefit from
+cooperating and still disagree about the division. In this lecture we will study the question of payoff stability: *Can the players divide their joint payoff so that no coalition could do
+better on its own?* This idea leads to the core, which is among the fundamental solution concepts for coalitional games [@chalkiadakis2012, pp. 11–35].
+
+## Coalitions and their worth {#sec-coalitional-worth}
+
+Let $N=\{1,\ldots,n\}$ be the set of players. A **coalition** is a subset
+$A\subseteq N$. The set $N$ is called the **grand coalition**. We write
+$\mathcal P(N)$ for the set of all coalitions, including the empty coalition
+$\varnothing$ and the singletons (one-player coalitions) $\{i\}$.
+
+::: {.callout-note appearance="minimal" icon="false" title="Definition"}
+
+A **coalitional game** is a pair $(N,v)$, where
+the **coalition function** is
+$$
+v:\mathcal P(N)\longrightarrow\mathbb R,\qquad v(\varnothing)=0.
+$$
+
+:::
+
+The number $v(A)$ is called the **worth**, and it is intepreted as  the total payoff that the members of $A$ can
+secure by cooperating. Once the members of $A$ have secured this amount, they
+can realize any payoff vector $(x_i)_{i\in A}$ satisfying
+$$
+\sum_{i\in A} x_i=v(A).
+$$
+When the player set is clear, we denote the game by $v$. We often abbreviate sets $\{1\}$ by $1$, $\{1,2\}$ by $12$, and similarly.
+
+## Motivating examples {#sec-coalitional-motivation}
+
+### Savings from a shared network {#sec-coalitional-network}
+
+{{< var games.three_city_network.rules >}}
+
+The edge labels in @fig-coalitional-network are *costs*. Let $c(A)$ be
+the minimum cost of a spanning tree on $A\cup\{0\}$. In particular,
+$c(\varnothing)=0$. Connecting separately costs the three cities
+$2+1+4=7$. The three cheapest edges form a spanning tree of cost
+$2+1+2=5$. How should the cities share the two units they save?
+
+![A minimum-cost tree connects all three cities to the provider.](../assets/figures/coalitional-network.svg){#fig-coalitional-network width=82% fig-alt="The direct connections from provider 0 to cities 1, 2 and 3 cost 2, 1 and 4. The selected tree uses links 01, 02 and 23 with costs 2, 1 and 2."}
+
+We model this as a *savings game*. The worth of a coalition is defined as the
+amount it saves relative to its members connecting separately,
+$$
+v(A)=\sum_{i\in A}c(\{i\})-c(A).
+$$
+
+| $A$ | $1$ | $2$ | $3$ | $12$ | $13$ | $23$ | $123$ |
+|:----|:---:|:---:|:---:|:----:|:----:|:----:|:-----:|
+| Cost $c(A)$ | 2 | 1 | 4 | 3 | 5 | 3 | 5 |
+| Savings $v(A)$ |  0 | 0 | 0 | 0 | 1 | 2 | 2 |
+
+Cities 2 and 3 can realize the entire saving of the grand coalition
+by themselves. Would they agree to share any of it with city 1?
+
+### Voting
+
+{{< var games.council_voting.rules >}}
+
+Let $P$ be the set of permanent members. We encode the power to pass a
+resolution by the coalition function
+$$
+v(A)=
+\begin{cases}
+1 & \text{if }P\subseteq A\text{ and }|A|\geq 9,\\
+0 & \text{otherwise}.
+\end{cases}
+$$
+A value of one records the ability to pass the resolution. We use
+this game to study voting power. A coalition with all five permanent
+members and four others wins.
+A coalition with fourteen members can lose if the missing member is
+permanent. This is a simplified model of a substantive vote in the UN
+Security Council. The [actual voting rules](https://main.un.org/securitycouncil/en/content/voting-system)
+also allow a permanent member to abstain without vetoing a resolution.
+
+## Coalition formation  {#sec-coalitional-formation}
+
+There are two questions.
+
+1. Which coalitions should form to maximize total
+worth?
+2.  Once the coalitions have formed, how should each coalition distribute its
+worth among its members? 
+
+We first give a condition under which it is
+optimal for all players to cooperate. A **coalition structure** is a partition $\mathcal P$ of $N$ into
+nonempty coalitions. Its total worth is defined as
+$$
+V(\mathcal P)=\sum_{A\in\mathcal P}v(A).
+$$
+
+::: {.callout-note appearance="minimal" icon="false" title="Definition (superadditivity)"}
+
+A game is **superadditive** if any two coalitions $A,B\subseteq N$ with $A\cap B\neq \emptyset$
+satisfy
+$$
+v(A\cup B)\geq v(A)+v(B).
+$$
+
+:::
+
+In a superadditive game the grand coalition $N$ maximizes total worth. Indeed,
+merging any two coalitions of a partition does not decrease its total worth.
+Repeating this operation until only one coalition remains gives
+$V(\mathcal P)\leq v(N)$ for every partition $\mathcal P$.
+
+It seems natural to expect that larger coalitions generate higher worth: A game is **monotone** if $A\subseteq B$ implies $v(A)\leq v(B)$. Voting (yes/no) in collective decision-making bodies are modeled by coalitional games with special properties:
+A **simple game** is a monotone game with values in $\{0,1\}$ and
+$v(N)=1$. Coalitions of worth one are **winning**, the others **losing**.
+
+::: {.callout-important appearance="minimal" icon="false" title="Proposition"}
+
+A simple game is superadditive if and only if the complement of every
+winning coalition is losing.
+
+:::
+
+*Proof.* If $A$ wins, superadditivity gives
+$1+v(N\setminus A)\leq v(N)=1$. Hence its complement loses.
+
+Conversely, let $A$ and $B$ be disjoint. If both lose, the superadditivity
+inequality holds since all worths are nonnegative. If one wins, say $A$,
+then $N\setminus A$ loses by assumption. Its subset $B$ also loses by
+monotonicity, and $A\cup B$ wins. Thus $v(A)+v(B)=v(A\cup B)$.  $\square$
+
+## Allocations and the core {#sec-coalitional-core}
+
+Assume from now on that the grand coalition forms. This assumption may be justified by superadditivity of $v$. An **allocation** is
+a vector $\mathbf x=(x_1,\ldots,x_n)\in\mathbb R^n$. Player $i$ receives $x_i$,
+and the members of $A$ together receive the sum of individual payoffs,
+$$
+ \mathbf x(A):=\sum_{i\in A}x_i.
+$$
+An allocation is **efficient** if $\mathbf x(N)=v(N)$. It is **individually
+rational** if $x_i\geq v(\{i\})$ for each player $i$.
+
+
+A nonempty coalition $A$ **blocks** an allocation $\mathbf x$ if its members can divide
+$v(A)$ in such a way that each of them receives strictly more than
+under $\mathbf x$. To decide whether such an allocation exists, we need only
+compare two numbers.
+
+::: {.callout-important appearance="minimal" icon="false" title="Proposition"}
+
+A coalition $A$ blocks an allocation $\mathbf x$ if and only if $\mathbf x(A)<v(A)$.
+
+:::
+
+*Proof.* If every member receives more, then their new payoffs sum to
+more than $\mathbf x(A)$. Conversely, if $v(A)>\mathbf x(A)$, give each $i\in A$ the
+amount
+$$
+y_i=x_i+\frac{v(A)-\mathbf x(A)}{|A|}.
+$$
+Every member of $A$ gains strictly under $\mathbf y$ and  $\mathbf y(A)=v(A)$.
+
+::: {.callout-note appearance="minimal" icon="false" title="Definition"}
+
+The **core** $\mathcal C(v)$ is the set of all efficient allocations that no
+coalition can block. Equivalently, $x\in \mathcal C(v)$ if and only if
+$$
+\begin{aligned}
+\mathbf x(N)&=v(N),\\
+\mathbf x(A)&\geq v(A) \qquad\forall A\subseteq N.
+\end{aligned}
+$$ {#eq-coalitional-core}
+
+:::
+
+The inequalities express **coalitional rationality**. Individual
+rationality is the special case of singleton coalitions. Equality
+$\mathbf x(A)=v(A)$ suffices to prevent blocking because an improvement for
+every member would require a larger total.
+
+
+Each nonempty coalition imposes a half-space constraint in
+(-@eq-coalitional-core).
+The efficiency equation restricts the allocation to a hyperplane of
+dimension $n-1$. Moreover, applying coalitional rationality to $\{i\}$
+and to $N\setminus\{i\}$ yields
+$$
+v(\{i\})\leq x_i\leq v(N)-v(N\setminus\{i\}).
+$$
+Thus a core is a convex polytope (bounded convex polyhedron).
+It can be described by listing its vertices, since every point in the
+core is a convex combination of them.
+
+### Testing nonemptiness by linear programming {#sec-coalitional-emptiness}
+
+How much total payoff is needed to satisfy every coalition? Temporarily
+drop efficiency and minimize the total assigned to the players. Use
+one real variable $x_i$ for each player and impose the inequality below
+for every nonempty $A\subseteq N$, including $N$ itself. This yields the following LP:
+$$
+\begin{aligned}
+\text{minimize}\quad & \sum_{i\in N}x_i\\
+\text{subject to}\quad & \sum_{i\in A}x_i\geq v(A),\\
+\quad & x_1,\dots,x_n \in \mathbb R.
+\end{aligned}
+$$ {#eq-coalitional-cover}
+
+::: {.callout-important appearance="minimal" icon="false" title="Proposition (nonemptiness of the core)"}
+
+The core is nonempty if and only if the optimal value of
+(-@eq-coalitional-cover) equals $v(N)$. In this case the optimal
+solutions are precisely the core allocations.
+
+:::
+
+*Proof.* The constraint for $A=N$ implies that every feasible vector $\mathbf x$ satisfies $\mathbf x(N)\ge v(N)$. A core allocation attains this lower bound.
+Conversely, a feasible vector attaining the bound is efficient and
+satisfies every coalition inequality. $\square$
+
+The linear program has $n$ variables and $2^n-1$ constraints. Finding one
+core allocation and finding all vertices of the core are different
+computational tasks. For the class of games below, a single permutation of
+the players suffices to construct a vertex directly.
+
+## Supermodular games {#sec-coalitional-supermodularity}
+
+How much does player $i$ add to a coalition $A$? In particular, what is the contribution of player $i$ to the coalition of the players preceding $i$ in some ordering?
+
+::: {.callout-note appearance="minimal" icon="false" title="Definition"}
+
+The **marginal contribution** of $i\notin A$ to $A$ is
+$$
+\Delta_i(A)=v(A\cup\{i\})-v(A).
+$$
+Given a permutation $\pi$ of $N$, let $A_i^\pi$ denote the set of
+players preceding $i$,
+$$
+A_i^\pi = \{j\in N \mid \pi(j) < \pi(i)\}.
+$$
+
+ The **marginal vector** $\mathbf x^\pi$ is defined by
+$$
+x_i^\pi=\Delta_i(A_i^\pi),\qquad i\in N.
+$$
+
+:::
+
+We interpret $\pi(i)$ as the *rank* of player $i$ in the ordering given by $\pi$.
+
+Every marginal vector is efficient. To see this, write the order as
+$(i_1,\ldots,i_n)$ and let $A_k=\{i_1,\ldots,i_k\}$, with
+$A_0=\varnothing$. The first $k$ players receive in total
+$$
+\begin{aligned}
+\mathbf x^\pi(A_k)
+ &=\sum_{j=1}^k \bigl(v(A_j)-v(A_{j-1})\bigr)\\
+ &=v(A_k).
+\end{aligned}
+$$
+All intermediate terms cancel. Taking $k=n$ gives efficiency. However, a marginal vector may fail to belong to the core. All marginal vectors are core elements only for the class of supermodular games.
+
+
+::: {.callout-note appearance="minimal" icon="false" title="Definition"}
+
+A game $v$ is **supermodular** (or **convex**) if for all
+$A,B\subseteq N$,
+$$
+v(A)+v(B)\leq v(A\cup B)+v(A\cap B).
+$$
+
+:::
+
+For disjoint coalitions this reduces to superadditivity. The additional
+restriction on overlapping coalitions has a useful interpretation.
+
+::: {.callout-important appearance="minimal" icon="false" title="Proposition (increasing marginal contributions)"}
+
+A game is supermodular if and only if for every $A\subseteq B$ and every
+$i\notin B$,
+$$
+\Delta_i(A)\leq\Delta_i(B).
+$$
+
+:::
+
+In case of supermodular games, the core can be described by its vertices.
+
+::: {.callout-important appearance="minimal" icon="false" title="Theorem [@shapley1971convex; @ichiishi1981]"}
+
+A game is supermodular if and only if every marginal vector  belongs
+to the core. In this case the core is nonempty and its vertices are
+precisely the distinct marginal vectors .
+
+:::
+
+
+
+## Worked examples {#sec-coalitional-examples}
+
+### Dividing the network savings
+
+For the game in @sec-coalitional-network, we will compute the corre allocations. In this example, any core allocation $\mathbf x=(x_1,x_2,x_3)$ has components which are the savings $x_i$ assigned
+to city $i$. The three cities save two units, and each can save zero on
+its own. Thus $x_1+x_2+x_3=2$ and $x_i\geq 0$.
+
+Since $v(23)=2$, cities 2 and 3 must receive at least $2$$. This forces $x_1=0$. Since $v(13)=1$, we also need $x_3\geq 1$.
+The remaining pair has worth zero. The entire core is therefore
+$$
+\mathcal C(v)=\{(0,t,2-t)\mid 0\leq t\leq 1\}.
+$$
+
+![The solid segment is the core of the savings game.](../assets/figures/coalitional-cost-core.svg){#fig-coalitional-cost-core width=75% fig-alt="The savings of city 1 are zero. The segment runs from (0,0,2) to (0,1,1) in city order. The dashed extension gives cities 1 and 3 less than one unit together."}
+
+To obtain the costs charged to each city for the connection, subtract each separate
+connection cost from the city's saving from. For example, the two endpoints in @fig-coalitional-cost-core give
+the costs $(2,1,2)$ and $(2,0,3)$, respectively. City 1 pays $2$$, its separate connection cost, in
+every stable division.
+
+### Majority voting
+
+{{< var games.three_voter_majority.rules >}}
+
+Every winning coalition has a losing complement, so the game is
+superadditive. Nevertheless, the division $(1/2,1/2,0)$ is blocked by
+players 1 and 3. They can take $3/4$ and $1/4$, respectively.
+
+In fact the core is empty. Adding the three inequalities
+$\mathbf x(12)\geq 1$, $\mathbf x(13)\geq 1$ and $\mathbf x(23)\geq 1$ gives $2\mathbf x(N)\geq 3$, whereas efficiency requires $\mathbf x(N)=1$.
+In @fig-coalitional-majority the three required edges have no common
+point. The minimum in the linear program (-@eq-coalitional-cover) is $3/2$, attained at
+$(1/2,1/2,1/2)$.
+
+![Each pair can secure the full unit, leaving zero for the third player.](../assets/figures/coalitional-majority.svg){#fig-coalitional-majority width=78% fig-alt="Each of the three edges of the efficiency triangle is required by one winning pair. No point lies on all three edges."}
+
+### From coalition worths to a polygon
+
+{{< var games.asymmetric_pairs.rules >}}
+
+Substitute $x_3=3-x_1-x_2$ in the core inequalities. Pair $13$ requires
+$3-x_2\geq 2$, so $x_2\leq 1$. Pair $23$ gives $x_1\leq 2$, and pair
+$12$ requires $x_1+x_2\geq 1$. Cutting the rectangle
+$[0,2]\times[0,1]$ along this last line leaves the trapezoid in
+@fig-coalitional-trapezoid. Each point of the trapezoid represents a division of three units.
+
+![The Hasse diagram of game $v$. The right panel shows the core in coordinates $(x_1,x_2)$.](../assets/figures/coalitional-trapezoid.svg){#fig-coalitional-trapezoid width=100% fig-alt="The coalition lattice assigns two to pair 13 and one to each other pair. The projected core has vertices (0,1), (1,0), (2,0) and (2,1)."}
+
+
+
+### Constructing the vertices for supermodular game
+
+{{< var games.productive_pairs.rules >}}
+
+In this example, $\Delta_i(A)=|A|$, so the game is supermodular. In the permutation $\pi$ giveny by the order $(2,3,1)$, 
+the successive gains are $0,1,2$. This gives $\mathbf x^\pi=(2,0,1)$. Similarly, we can compute all the six distinct marginal vectors. 
+
+Since the game is supermodular, all the six marginal vectors are the vertices of the hexagon in
+@fig-coalitional-marginal-core. We can check this directly. Each player
+must receive at least zero, and each pair must receive at least one of
+the three units. Hence the core is given by $\mathbf x(N)=3$ and
+$0\leq x_i\leq 2$ for all $i$.
+
+![The core is the convex hull of the six marginal vectors.](../assets/figures/coalitional-marginal-core.svg){#fig-coalitional-marginal-core width=82% fig-alt="The six permutations of (0,1,2) are the vertices of the core in the triangle of nonnegative allocations summing to three."}
