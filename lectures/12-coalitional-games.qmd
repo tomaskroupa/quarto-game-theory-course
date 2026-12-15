@@ -117,9 +117,9 @@ $$
 V(\mathcal P)=\sum_{A\in\mathcal P}v(A).
 $$
 
-::: {.callout-note appearance="minimal" icon="false" title="Definition (superadditivity)"}
+::: {.callout-note appearance="minimal" icon="false" title="Definition"}
 
-A game is **superadditive** if any two coalitions $A,B\subseteq N$ with $A\cap B\neq \emptyset$
+A game is **superadditive** if any two coalitions $A,B\subseteq N$ with $A\cap B= \emptyset$
 satisfy
 $$
 v(A\cup B)\geq v(A)+v(B).
