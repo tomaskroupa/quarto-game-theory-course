@@ -2,15 +2,15 @@
 title: "Coalitional games"
 ---
 
-In the preceding lectures we described how the strategies chosen by the players determine their payoffs and how to recover equilibrium strategies. **Coalitional game theory** studies cooperation. *What can a coalition of
+In the preceding lectures we described how the strategies chosen by the players determine their payoffs and how to recover equilibrium strategies. *Coalitional game theory* studies cooperation. *What can a coalition of
 players achieve by acting together?* For each possible coalition, imagine
 that its members have agreed on a joint plan and have already carried
 it out. We take as given the total payoff they can secure in this way.
 The strategies they used and the negotiations that led to their
-agreement are outside the model
-[@maschler2020, chaps. 17–18; @shoham2008, chap. 12].
+agreement are outside the model; see
+[@maschler2020, chaps. 17–18; @shoham2008, chap. 12] for the detailed discussion.
 
-We consider only games with **transferable utility** (TU). Payoffs are
+We consider only cooperative games with *transferable utility*. Payoffs are
 measured in a common unit, and a player can transfer one unit to another
 player at a cost of exactly one unit. The members of a coalition can therefore
 agree on any division of their joint payoff. They may all benefit from
@@ -20,29 +20,45 @@ better on its own?* This idea leads to the core, which is among the fundamental 
 ## Coalitions and their worth {#sec-coalitional-worth}
 
 Let $N=\{1,\ldots,n\}$ be the set of players. A **coalition** is a subset
-$A\subseteq N$. The set $N$ is called the **grand coalition**. We write
+$A\subseteq N$. The set $N$ is called the *grand coalition*. We write
 $\mathcal P(N)$ for the set of all coalitions, including the empty coalition
-$\varnothing$ and the singletons (one-player coalitions) $\{i\}$.
+$\emptyset$ and the singletons (one-player coalitions) $\{i\}$.
 
 ::: {.callout-note appearance="minimal" icon="false" title="Definition"}
 
 A **coalitional game** is a pair $(N,v)$, where
-the **coalition function** is
 $$
-v:\mathcal P(N)\longrightarrow\mathbb R,\qquad v(\varnothing)=0.
+v:\mathcal P(N)\longrightarrow\mathbb R
 $$
-
+is a **coalitional function**, and we assume $v(\emptyset)=0$.
 :::
 
-The number $v(A)$ is called the **worth**, and it is intepreted as  the total payoff that the members of $A$ can
+The number $v(A)$ is called the *worth*, and it is intepreted as  the total payoff that the members of $A$ can
 secure by cooperating. Once the members of $A$ have secured this amount, they
 can realize any payoff vector $(x_i)_{i\in A}$ satisfying
 $$
 \sum_{i\in A} x_i=v(A).
 $$
-When the player set is clear, we denote the game by $v$. We often abbreviate sets $\{1\}$ by $1$, $\{1,2\}$ by $12$, and similarly.
+When the player set $N$ is clear, we denote the coalitional game $(N,v)$ by $v$ only. We often abbreviate sets $\{1\}$ by $1$, $\{1,2\}$ by $12$, and similarly.
 
 ## Motivating examples {#sec-coalitional-motivation}
+
+### Collaborative student project
+Three students participate in a joint project whose goal is to develop an AI-based application. Each student specializes in a different area: data engineering,
+machine learning, and software engineering, respectively. The students may work individually or form a team. The reward depends on the quality of the developed application. Each student working alone can earn $10$ monetary units. Any two students can
+develop a prototype worth $40$ units. However, a fully functional application requires all three competencies and generates a reward of $90$ units.
+
+The resulting coalitional game $(N,v)$ with the player set $N=\{1,2,3\}$ is given by the table:
+$$
+\begin{array}{c|cccccccc}
+S & \emptyset & \{1\} & \{2\} & \{3\}
+  & \{1,2\} & \{1,3\} & \{2,3\} & N \\ \hline
+v(S) & 0 & 10 & 10 & 10 & 40 & 40 & 40 & 90
+\end{array}
+$$
+*Is there a way to distribute the 90 monetary units among the three students such that no group of students could earn more collectively by leaving the team and working independently?*
+
+
 
 ### Savings from a shared network {#sec-coalitional-network}
 
@@ -50,7 +66,7 @@ When the player set is clear, we denote the game by $v$. We often abbreviate set
 
 The edge labels in @fig-coalitional-network are *costs*. Let $c(A)$ be
 the minimum cost of a spanning tree on $A\cup\{0\}$. In particular,
-$c(\varnothing)=0$. Connecting separately costs the three cities
+$c(\emptyset)=0$. Connecting separately costs the three cities
 $2+1+4=7$. The three cheapest edges form a spanning tree of cost
 $2+1+2=5$. How should the cities share the two units they save?
 
@@ -74,8 +90,8 @@ by themselves. Would they agree to share any of it with city 1?
 
 {{< var games.council_voting.rules >}}
 
-Let $P$ be the set of permanent members. We encode the power to pass a
-resolution by the coalition function
+Let $P$ be the set of permanent members. We represent the power to pass a
+resolution by the coalitional function
 $$
 v(A)=
 \begin{cases}
@@ -83,11 +99,7 @@ v(A)=
 0 & \text{otherwise}.
 \end{cases}
 $$
-A value of one records the ability to pass the resolution. We use
-this game to study voting power. A coalition with all five permanent
-members and four others wins.
-A coalition with fourteen members can lose if the missing member is
-permanent. This is a simplified model of a substantive vote in the UN
+This is a simplified model of a substantive vote in the UN
 Security Council. The [actual voting rules](https://main.un.org/securitycouncil/en/content/voting-system)
 also allow a permanent member to abstain without vetoing a resolution.
 
@@ -95,14 +107,12 @@ also allow a permanent member to abstain without vetoing a resolution.
 
 There are two questions.
 
-1. Which coalitions should form to maximize total
-worth?
-2.  Once the coalitions have formed, how should each coalition distribute its
-worth among its members? 
+1. Which coalitions will form?
+2.  Once the coalitions have formed, how should each coalition distribute its worth among its members? 
 
 We first give a condition under which it is
-optimal for all players to cooperate. A **coalition structure** is a partition $\mathcal P$ of $N$ into
-nonempty coalitions. Its total worth is defined as
+optimal for all players to cooperate and form the grand coalition. A **coalition structure** is a partition $\mathcal P$ of $N$ into
+nonempty coalitions. Its **total worth** is defined as
 $$
 V(\mathcal P)=\sum_{A\in\mathcal P}v(A).
 $$
@@ -118,13 +128,11 @@ $$
 :::
 
 In a superadditive game the grand coalition $N$ maximizes total worth. Indeed,
-merging any two coalitions of a partition does not decrease its total worth.
+merging any two coalitions of a partition $\mathcal P$ and forming a partition $\mathcal P'$ gives $V(\mathcal P')\ge V(\mathcal P)$.
 Repeating this operation until only one coalition remains gives
-$V(\mathcal P)\leq v(N)$ for every partition $\mathcal P$.
+$v(N)=V(\{N\})\ge V(\mathcal P)$ for every partition $\mathcal P$.
 
-It seems natural to expect that larger coalitions generate higher worth: A game is **monotone** if $A\subseteq B$ implies $v(A)\leq v(B)$. Voting (yes/no) in collective decision-making bodies are modeled by coalitional games with special properties:
-A **simple game** is a monotone game with values in $\{0,1\}$ and
-$v(N)=1$. Coalitions of worth one are **winning**, the others **losing**.
+Several important classes of coalitional games arise naturally from assumptions about the worth of coalitions. For instance, it seems reasonable to expect that larger coalitions can generate at least as much worth as smaller ones. A game is **monotone** if $A\subseteq B$ implies $v(A)\leq v(B)$. An important subclass of monotone games arises in the study of binary (yes/no) voting in collective decision-making bodies. A **simple game** is a monotone game with values in  $\{0,1\}$ and satisfying $v(N)=1$. Coalitions of worth one are *winning*, the others *losing*.
 
 ::: {.callout-important appearance="minimal" icon="false" title="Proposition"}
 
@@ -143,7 +151,7 @@ monotonicity, and $A\cup B$ wins. Thus $v(A)+v(B)=v(A\cup B)$.  $\square$
 
 ## Allocations and the core {#sec-coalitional-core}
 
-Assume from now on that the grand coalition forms. This assumption may be justified by superadditivity of $v$. An **allocation** is
+From now on, we assume that the grand coalition forms. This assumption is justified when $v$ is superadditive, since cooperation among all players maximizes the total worth. An **allocation** is
 a vector $\mathbf x=(x_1,\ldots,x_n)\in\mathbb R^n$. Player $i$ receives $x_i$,
 and the members of $A$ together receive the sum of individual payoffs,
 $$
@@ -175,26 +183,22 @@ Every member of $A$ gains strictly under $\mathbf y$ and  $\mathbf y(A)=v(A)$.
 ::: {.callout-note appearance="minimal" icon="false" title="Definition"}
 
 The **core** $\mathcal C(v)$ is the set of all efficient allocations that no
-coalition can block. Equivalently, $x\in \mathcal C(v)$ if and only if
+coalition can block. Equivalently, $\mathbf x\in \mathcal C(v)$ if and only if
 $$
 \begin{aligned}
 \mathbf x(N)&=v(N),\\
 \mathbf x(A)&\geq v(A) \qquad\forall A\subseteq N.
 \end{aligned}
-$$ {#eq-coalitional-core}
+$$
 
 :::
 
-The inequalities express **coalitional rationality**. Individual
-rationality is the special case of singleton coalitions. Equality
-$\mathbf x(A)=v(A)$ suffices to prevent blocking because an improvement for
-every member would require a larger total.
+The inequalities $x(A)\geq v(A)$ express **coalitional rationality**. Individual
+rationality is the special case of singleton coalitions. 
 
 
-Each nonempty coalition imposes a half-space constraint in
-(-@eq-coalitional-core).
-The efficiency equation restricts the allocation to a hyperplane of
-dimension $n-1$. Moreover, applying coalitional rationality to $\{i\}$
+Each nonempty coalition imposes a half-space constraint $x(A)\geq v(A)$.
+The efficiency equation restricts the allocation to an $(n-1)$-dimensional hyperplane. Moreover, applying coalitional rationality to $\{i\}$
 and to $N\setminus\{i\}$ yields
 $$
 v(\{i\})\leq x_i\leq v(N)-v(N\setminus\{i\}).
@@ -205,10 +209,7 @@ core is a convex combination of them.
 
 ### Testing nonemptiness by linear programming {#sec-coalitional-emptiness}
 
-How much total payoff is needed to satisfy every coalition? Temporarily
-drop efficiency and minimize the total assigned to the players. Use
-one real variable $x_i$ for each player and impose the inequality below
-for every nonempty $A\subseteq N$, including $N$ itself. This yields the following LP:
+We can decide nonemptiness of the core by the following LP:
 $$
 \begin{aligned}
 \text{minimize}\quad & \sum_{i\in N}x_i\\
@@ -217,15 +218,14 @@ $$
 \end{aligned}
 $$ {#eq-coalitional-cover}
 
-::: {.callout-important appearance="minimal" icon="false" title="Proposition (nonemptiness of the core)"}
+::: {.callout-important appearance="minimal" icon="false" title="Proposition"}
 
-The core is nonempty if and only if the optimal value of
-(-@eq-coalitional-cover) equals $v(N)$. In this case the optimal
-solutions are precisely the core allocations.
+The core $\mathcal C(v)$ is nonempty if and only if the optimal value of the linear program (-@eq-coalitional-cover) equals $v(N)$. In this case the set of optimal
+solutions is precisely $\mathcal C(v)$.
 
 :::
 
-*Proof.* The constraint for $A=N$ implies that every feasible vector $\mathbf x$ satisfies $\mathbf x(N)\ge v(N)$. A core allocation attains this lower bound.
+*Proof.* The constraint for $A=N$ implies that every feasible vector $\mathbf x$ satisfies $\mathbf x(N)\ge v(N)$. A core allocation $\mathbf x \in \mathcal C(v)$ attains this lower bound.
 Conversely, a feasible vector attaining the bound is efficient and
 satisfies every coalition inequality. $\square$
 
@@ -240,7 +240,7 @@ How much does player $i$ add to a coalition $A$? In particular, what is the cont
 
 ::: {.callout-note appearance="minimal" icon="false" title="Definition"}
 
-The **marginal contribution** of $i\notin A$ to $A$ is
+The **marginal contribution** of player $i\notin A$ to a coalition $A$ is
 $$
 \Delta_i(A)=v(A\cup\{i\})-v(A).
 $$
@@ -261,7 +261,7 @@ We interpret $\pi(i)$ as the *rank* of player $i$ in the ordering given by $\pi$
 
 Every marginal vector is efficient. To see this, write the order as
 $(i_1,\ldots,i_n)$ and let $A_k=\{i_1,\ldots,i_k\}$, with
-$A_0=\varnothing$. The first $k$ players receive in total
+$A_0=\emptyset$. The first $k$ players receive in total
 $$
 \begin{aligned}
 \mathbf x^\pi(A_k)
